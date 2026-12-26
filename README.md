@@ -39,7 +39,38 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+void swapByValue(int a, int b) {
+    int temp = a;
+    a = b;
+    b = temp;
+    printf("Inside swapByValue:     a = %d, b = %d\n", a, b);
+}
+
+void swapByReference(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+    printf("Inside swapByReference: a = %d, b = %d\n", *a, *b);
+}
+
+int main(void) {
+    int x = 10, y = 20;
+
+    printf("Initial values:         x = %d, y = %d\n\n", x, y);
+
+    swapByValue(x, y);
+    printf("After swapByValue:      x = %d, y = %d\n\n", x, y);
+
+    swapByReference(&x, &y);
+    printf("After swapByReference:  x = %d, y = %d\n", x, y);
+
+    return 0;
+}
 # Output:
+<img width="517" height="262" alt="Screenshot 2026-12-26 214608" src="https://github.com/user-attachments/assets/195c2eb9-db5f-45b7-8c35-0bbf69f09206" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +108,35 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+int fibonacci(int n) {
+    if (n <= 1) {
+        return n;
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main(void) {
+    int terms;
+
+    printf("Enter the number of terms: ");
+    if (scanf("%d", &terms) != 1 || terms <= 0) {
+        printf("Please enter a positive integer.\n");
+        return 1;
+    }
+
+    printf("Fibonacci series: ");
+    for (int i = 0; i < terms; i++) {
+        printf("%d ", fibonacci(i));
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+<img width="497" height="170" alt="Screenshot 2026-12-26 214725" src="https://github.com/user-attachments/assets/c4343dce-f927-4882-bf53-c864f3b38966" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +178,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+void printSameParity(int current, int end) {
+    if (current > end) {
+        return;
+    }
+    printf("%d ", current);
+    printSameParity(current + 2, end);
+}
+
+int main(void) {
+    int start, end;
+
+    printf("Enter the starting value: ");
+    if (scanf("%d", &start) != 1) {
+        printf("Invalid starting value.\n");
+        return 1;
+    }
+
+    printf("Enter the ending value: ");
+    if (scanf("%d", &end) != 1 || start > end) {
+        printf("Please enter an ending value greater than or equal to the start.\n");
+        return 1;
+    }
+
+    if (start % 2 == 0) {
+        printf("Even numbers from %d to %d: ", start, end);
+    } else {
+        printf("Odd numbers from %d to %d: ", start, end);
+    }
+
+    printSameParity(start, end);
+    printf("\n");
+
+    return 0;
+}
 # Output:
+<img width="403" height="177" alt="Screenshot 2026-12-26 214930" src="https://github.com/user-attachments/assets/91ed016a-0fed-43be-98f0-a515e8d2f995" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +258,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n;
+    long long sum = 0;
+
+    printf("Enter the number of elements: ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Please enter a positive integer.\n");
+        return 1;
+    }
+
+    int *arr = calloc((size_t)n, sizeof(int));
+    if (arr == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+    for (int i = 0; i < n; i++) {
+        if (scanf("%d", &arr[i]) != 1) {
+            printf("Invalid integer input.\n");
+            free(arr);
+            return 1;
+        }
+        sum += arr[i];
+    }
+
+    printf("Sum of the elements: %lld\n", sum);
+
+    free(arr);
+    arr = NULL;
+
+    return 0;
+}
 # Output:
+<img width="481" height="227" alt="Screenshot 2026-12-26 215051" src="https://github.com/user-attachments/assets/ffe1a694-f39a-46f3-86be-d75dbb1f5d96" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +332,42 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+#define MAX_SIZE 100
+
+void displayArray(const int arr[], int n) {
+    printf("Array elements: ");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+int main(void) {
+    int arr[MAX_SIZE];
+    int n;
+
+    printf("Enter the number of elements (1 to %d): ", MAX_SIZE);
+    if (scanf("%d", &n) != 1 || n < 1 || n > MAX_SIZE) {
+        printf("Please enter a number between 1 and %d.\n", MAX_SIZE);
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+    for (int i = 0; i < n; i++) {
+        if (scanf("%d", &arr[i]) != 1) {
+            printf("Invalid integer input.\n");
+            return 1;
+        }
+    }
+
+    displayArray(arr, n);
+
+    return 0;
+}
 # Output:
+<img width="572" height="143" alt="Screenshot 2026-12-26 215650" src="https://github.com/user-attachments/assets/6524957b-409a-4764-a0f2-d4af373b17a0" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
